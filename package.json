@@ -1,0 +1,41 @@
+{
+  "name": "remindme",
+  "version": "1.0.0",
+  "description": "A Chrome extension for reminders",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "package": "pnpm build && cd dist && zip -r ../remindme-extension.zip . -x '*.DS_Store' -x '*README.md'",
+    "generate:icons": "node scripts/generate-icons.mjs",
+    "generate:sound": "node scripts/generate-sound.mjs"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.10",
+    "i18next": "^23.7.0",
+    "lucide-react": "^0.303.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-i18next": "^14.0.0",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.23",
+    "@types/chrome": "^0.0.260",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^3.4.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.3.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp"
+    ]
+  }
+}

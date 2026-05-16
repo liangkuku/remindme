@@ -1,0 +1,46 @@
+{
+  "_comment_manifest": "Chrome 扩展清单文件 (Manifest V3)",
+
+  "manifest_version": 3,
+  "name": "提醒事项 - RemindMe",
+  "version": "1.0.0",
+  "description": "A simple and beautiful reminder extension",
+
+  "_comment_icons": "扩展图标，用于工具栏、扩展管理页面等",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+
+  "_comment_action": "浏览器工具栏按钮配置",
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "RemindMe"
+  },
+
+  "_comment_options": "扩展设置页面，通过扩展管理页面或右键菜单访问",
+  "options_page": "src/options/index.html",
+
+  "_comment_background": "后台 Service Worker，处理定时器、通知等后台任务",
+  "background": {
+    "service_worker": "src/background/index.ts",
+    "type": "module"
+  },
+
+  "_comment_permissions": "扩展权限声明",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "contextMenus",
+    "offscreen"
+  ]
+}

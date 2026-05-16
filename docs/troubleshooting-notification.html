@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RemindMe 通知问题排查与解决方案</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      text-align: center;
+      color: #fff;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .subtitle {
+      text-align: center;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+    }
+    
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      padding: 30px;
+      margin-bottom: 24px;
+    }
+    
+    .card h2 {
+      font-size: 1.4rem;
+      color: #333;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .card h2 .icon {
+      font-size: 1.6rem;
+    }
+    
+    .issue {
+      border-left: 4px solid #ef4444;
+    }
+    
+    .issue h2 {
+      color: #dc2626;
+    }
+    
+    .solution {
+      border-left: 4px solid #22c55e;
+    }
+    
+    .solution h2 {
+      color: #16a34a;
+    }
+    
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    
+    .summary-table th,
+    .summary-table td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .summary-table th {
+      background: #f8fafc;
+      font-weight: 600;
+      color: #475569;
+    }
+    
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .summary-table tr:hover td {
+      background: #f8fafc;
+    }
+    
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    
+    .badge-red {
+      background: #fef2f2;
+      color: #dc2626;
+    }
+    
+    .badge-green {
+      background: #f0fdf4;
+      color: #16a34a;
+    }
+    
+    .badge-blue {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+    
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+    }
+    
+    .steps li {
+      position: relative;
+      padding: 16px 0 16px 50px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    
+    .steps li:last-child {
+      border-bottom: none;
+    }
+    
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    
+    .steps li strong {
+      color: #1e293b;
+    }
+    
+    .code-block {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 16px 20px;
+      border-radius: 8px;
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.9rem;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+    
+    .code-block .comment {
+      color: #64748b;
+    }
+    
+    .code-block .keyword {
+      color: #c084fc;
+    }
+    
+    .code-block .string {
+      color: #86efac;
+    }
+    
+    .code-block .removed {
+      background: rgba(239, 68, 68, 0.2);
+      display: block;
+      margin: 0 -20px;
+      padding: 0 20px;
+    }
+    
+    .code-block .added {
+      background: rgba(34, 197, 94, 0.2);
+      display: block;
+      margin: 0 -20px;
+      padding: 0 20px;
+    }
+    
+    .highlight-box {
+      background: #fefce8;
+      border: 1px solid #fde047;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 16px 0;
+    }
+    
+    .highlight-box.info {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    
+    .channels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+    
+    .channel {
+      text-align: center;
+      padding: 20px;
+      background: #f8fafc;
+      border-radius: 12px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .channel:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    
+    .channel .icon {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    
+    .channel .name {
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+    
+    .channel .status {
+      font-size: 0.9rem;
+      color: #16a34a;
+    }
+    
+    .footer {
+      text-align: center;
+      color: rgba(255,255,255,0.8);
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+    
+    @media (max-width: 640px) {
+      .channels {
+        grid-template-columns: 1fr;
+      }
+      
+      .summary-table {
+        font-size: 0.9rem;
+      }
+      
+      .summary-table th,
+      .summary-table td {
+        padding: 10px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>RemindMe 通知问题排查与解决方案</h1>
+    <p class="subtitle">Chrome 扩展通知渠道调试记录</p>
+    
+    <!-- 概览 -->
+    <div class="card">
+      <h2><span class="icon">📋</span> 问题概览</h2>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>问题</th>
+            <th>根因</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>通知弹窗不显示</strong></td>
+            <td>macOS 系统设置中 Chrome 通知未开启</td>
+            <td><span class="badge badge-green">已解决</span></td>
+          </tr>
+          <tr>
+            <td><strong>角标不显示</strong></td>
+            <td>代码逻辑问题：通知触发后立即将状态改为 past</td>
+            <td><span class="badge badge-green">已解决</span></td>
+          </tr>
+          <tr>
+            <td><strong>声音正常</strong></td>
+            <td>-</td>
+            <td><span class="badge badge-blue">无需处理</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- 问题1 -->
+    <div class="card issue">
+      <h2><span class="icon">🔔</span> 问题 1：通知弹窗不显示</h2>
+      
+      <h3 style="margin: 20px 0 10px; color: #64748b; font-size: 0.95rem;">现象</h3>
+      <p>提醒触发时，声音正常播放，但屏幕右上角没有出现系统通知弹窗。</p>
+      
+      <h3 style="margin: 20px 0 10px; color: #64748b; font-size: 0.95rem;">排查过程</h3>
+      <ul class="steps">
+        <li><strong>检查 Chrome 扩展权限</strong><br>chrome://extensions → RemindMe 详情 → 通知权限显示「某款扩展程序允许」✓</li>
+        <li><strong>检查 Service Worker 日志</strong><br>控制台显示 <code>[Background] Sending popup notification...</code>，代码正常执行 ✓</li>
+        <li><strong>检查 macOS 系统设置</strong><br>系统设置 → 通知 → Google Chrome → 发现通知未开启 ✗</li>
+      </ul>
+      
+      <h3 style="margin: 20px 0 10px; color: #64748b; font-size: 0.95rem;">根因</h3>
+      <div class="highlight-box">
+        <strong>macOS 系统级别的通知权限未开启</strong><br>
+        Chrome 扩展的通知依赖系统级权限，即使 Chrome 内部已允许，如果 macOS 系统设置中禁用了 Chrome 的通知，弹窗也不会显示。
+      </div>
+    </div>
+    
+    <!-- 解决方案1 -->
+    <div class="card solution">
+      <h2><span class="icon">✅</span> 解决方案 1：开启 macOS 通知权限</h2>
+      <ul class="steps">
+        <li><strong>打开系统设置</strong><br>点击左上角苹果图标 → 系统设置（或系统偏好设置）</li>
+        <li><strong>进入通知设置</strong><br>找到「通知」或「通知与专注模式」</li>
+        <li><strong>找到 Chrome 浏览器</strong><br>在应用列表中找到 Google Chrome</li>
+        <li><strong>开启通知</strong><br>确保「允许通知」已开启，通知样式选择「横幅」或「提醒」</li>
+      </ul>
+    </div>
+    
+    <!-- 问题2 -->
+    <div class="card issue">
+      <h2><span class="icon">🔢</span> 问题 2：角标不显示</h2>
+      
+      <h3 style="margin: 20px 0 10px; color: #64748b; font-size: 0.95rem;">现象</h3>
+      <p>提醒触发后，扩展图标右下角没有出现红色数字角标。</p>
+      
+      <h3 style="margin: 20px 0 10px; color: #64748b; font-size: 0.95rem;">排查过程</h3>
+      <ul class="steps">
+        <li><strong>分析代码逻辑</strong><br>追踪 <code>updateBadge()</code> 和 <code>getOverdueCount()</code> 函数调用</li>
+        <li><strong>发现时序问题</strong><br>在 <code>processDueTodo()</code> 中，通知触发后立即将 <code>status</code> 改为 <code>'past'</code></li>
+        <li><strong>角标统计逻辑</strong><br><code>getOverdueCount()</code> 只统计 <code>status === 'active'</code> 的待办</li>
+      </ul>
+      
+      <h3 style="margin: 20px 0 10px; color: #64748b; font-size: 0.95rem;">根因</h3>
+      <div class="highlight-box">
+        <strong>代码执行时序问题</strong><br>
+        <ol style="margin: 10px 0 0 20px;">
+          <li>触发通知 ✓</li>
+          <li>将 todo 状态改为 <code>'past'</code></li>
+          <li>统计 overdue count → 此时已经没有 active 且 overdue 的 todo → count = 0</li>
+          <li>角标显示空</li>
+        </ol>
+      </div>
+    </div>
+    
+    <!-- 解决方案2 -->
+    <div class="card solution">
+      <h2><span class="icon">✅</span> 解决方案 2：修改状态更新逻辑</h2>
+      
+      <p style="margin-bottom: 16px;">修改 <code>src/background/index.ts</code> 第 372-380 行：</p>
+      
+      <div class="code-block">
+        <span class="comment">// 修复前（有问题的代码）</span><br>
+        <span class="keyword">if</span> (todo.reminder.type === <span class="string">'recurring'</span>) {<br>
+        &nbsp;&nbsp;updatedTodo.reminder = updateReminderAfterNotification(todo.reminder)<br>
+        &nbsp;&nbsp;updatedTodo.notifiedAt = <span class="keyword">undefined</span><br>
+        <span class="removed">} <span class="keyword">else</span> {</span><br>
+        <span class="removed">&nbsp;&nbsp;<span class="comment">// Fixed/Relative: mark as past</span></span><br>
+        <span class="removed">&nbsp;&nbsp;updatedTodo.status = <span class="string">'past'</span></span><br>
+        }
+      </div>
+      
+      <div class="code-block">
+        <span class="comment">// 修复后</span><br>
+        <span class="keyword">if</span> (todo.reminder.type === <span class="string">'recurring'</span>) {<br>
+        &nbsp;&nbsp;updatedTodo.reminder = updateReminderAfterNotification(todo.reminder)<br>
+        &nbsp;&nbsp;updatedTodo.notifiedAt = <span class="keyword">undefined</span><br>
+        }<br>
+        <span class="added"><span class="comment">// For fixed/relative reminders: keep status as 'active' until user marks complete</span></span><br>
+        <span class="added"><span class="comment">// This allows the badge to show the count of triggered but unhandled reminders</span></span>
+      </div>
+      
+      <div class="highlight-box info">
+        <strong>修复逻辑</strong>：通知触发后保持 <code>status</code> 为 <code>'active'</code>，直到用户点击「Complete」才将状态改为 <code>'past'</code>。
+      </div>
+    </div>
+    
+    <!-- 最终状态 -->
+    <div class="card">
+      <h2><span class="icon">🎉</span> 最终状态</h2>
+      <p style="margin-bottom: 20px;">所有三个通知渠道现已正常工作：</p>
+      
+      <div class="channels">
+        <div class="channel">
+          <div class="icon">💬</div>
+          <div class="name">系统弹窗</div>
+          <div class="status">✓ 正常</div>
+        </div>
+        <div class="channel">
+          <div class="icon">🔢</div>
+          <div class="name">图标角标</div>
+          <div class="status">✓ 正常</div>
+        </div>
+        <div class="channel">
+          <div class="icon">🔊</div>
+          <div class="name">提示音</div>
+          <div class="status">✓ 正常</div>
+        </div>
+      </div>
+    </div>
+    
+    <p class="footer">RemindMe Chrome Extension · 问题排查记录 · 2026-05-15</p>
+  </div>
+</body>
+</html>

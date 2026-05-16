@@ -1,0 +1,165 @@
+{
+  "common": {
+    "appName": "提醒事项",
+    "loading": "加载中...",
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "edit": "编辑",
+    "confirm": "确认",
+    "close": "关闭",
+    "add": "添加",
+    "search": "搜索",
+    "settings": "设置",
+    "back": "返回"
+  },
+  "todo": {
+    "title": "待办事项",
+    "addNew": "添加待办",
+    "editTodo": "编辑待办",
+    "noTodos": "暂无待办事项",
+    "noActiveTodos": "暂无进行中的待办",
+    "noPastTodos": "暂无已完成的待办",
+    "titlePlaceholder": "输入待办标题...",
+    "descriptionPlaceholder": "添加描述（可选）",
+    "tabs": {
+      "active": "进行中",
+      "past": "已完成"
+    },
+    "priority": {
+      "label": "优先级",
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "tags": {
+      "label": "标签",
+      "placeholder": "添加标签...",
+      "add": "添加"
+    },
+    "reminder": {
+      "label": "提醒时间",
+      "fixed": "固定时间",
+      "relative": "相对时间",
+      "recurring": "周期提醒",
+      "fixedPlaceholder": "选择日期和时间",
+      "relativePlaceholder": "例如：30分钟后",
+      "relativeUnits": {
+        "minutes": "分钟后",
+        "hours": "小时后",
+        "days": "天后",
+        "min": "5分钟",
+        "min_15": "15分钟",
+        "min_30": "30分钟",
+        "hour": "1小时"
+      },
+      "customTime": "自定义时间",
+      "customUnits": {
+        "hours": "时",
+        "minutes": "分",
+        "seconds": "秒"
+      },
+      "recurringOptions": {
+        "daily": "每天",
+        "weekly": "每周",
+        "monthly": "每月"
+      },
+      "at": "在",
+      "on": "于"
+    },
+    "actions": {
+      "complete": "完成",
+      "uncomplete": "取消完成",
+      "snooze": "稍后提醒",
+      "snooze15": "15分钟后提醒"
+    },
+    "deleteConfirm": {
+      "title": "确认删除",
+      "message": "确定要删除这个待办事项吗？此操作不可撤销。"
+    },
+    "clearCompleted": "清除已完成",
+    "clearCompletedConfirm": {
+      "title": "确认清除",
+      "message": "确定要清除所有已完成的待办事项吗？"
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "notifications": {
+      "title": "通知设置",
+      "popup": "弹窗通知",
+      "popupDesc": "显示系统通知弹窗",
+      "badge": "角标提醒",
+      "badgeDesc": "在扩展图标上显示待办数量",
+      "sound": "声音提醒",
+      "soundDesc": "播放提示音"
+    },
+    "appearance": {
+      "title": "外观设置",
+      "theme": "主题",
+      "themeOptions": {
+        "light": "浅色",
+        "dark": "深色",
+        "system": "跟随系统"
+      },
+      "language": "语言",
+      "languageOptions": {
+        "zh-CN": "简体中文",
+        "en-US": "English"
+      }
+    },
+    "shortcuts": {
+      "title": "快捷键",
+      "openPopup": "打开面板",
+      "quickAdd": "快速添加",
+      "configureHint": "在 Chrome 扩展快捷键设置中配置",
+      "configureLink": "前往设置"
+    },
+    "data": {
+      "title": "数据管理",
+      "export": "导出数据",
+      "exportDesc": "将所有数据导出为 JSON 文件",
+      "import": "导入数据",
+      "importDesc": "从 JSON 文件导入数据",
+      "clear": "清除所有数据",
+      "clearDesc": "删除所有待办事项和设置",
+      "clearConfirm": {
+        "title": "确认清除",
+        "message": "确定要清除所有数据吗？此操作不可撤销。"
+      },
+      "importSuccess": "数据导入成功",
+      "importError": "数据导入失败",
+      "exportSuccess": "数据导出成功"
+    },
+    "about": {
+      "title": "关于",
+      "version": "版本"
+    },
+    "saved": "设置已保存"
+  },
+  "notification": {
+    "reminder": "提醒",
+    "todoReminder": "待办提醒",
+    "dueNow": "现在到期"
+  },
+  "errors": {
+    "generic": "发生错误，请重试",
+    "storageLimit": "存储空间已满，请删除一些待办事项",
+    "todoLimit": "已达到待办数量上限（最多200条）",
+    "loadFailed": "加载数据失败",
+    "saveFailed": "保存数据失败",
+    "importInvalid": "导入文件格式无效"
+  },
+  "time": {
+    "justNow": "刚刚",
+    "minutesAgo": "{{count}}分钟前",
+    "hoursAgo": "{{count}}小时前",
+    "daysAgo": "{{count}}天前",
+    "inMinutes": "{{count}}分钟后",
+    "inHours": "{{count}}小时后",
+    "inDays": "{{count}}天后",
+    "today": "今天",
+    "tomorrow": "明天",
+    "yesterday": "昨天"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "common": {
+    "appName": "RemindMe",
+    "loading": "Loading...",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "confirm": "Confirm",
+    "close": "Close",
+    "add": "Add",
+    "search": "Search",
+    "settings": "Settings",
+    "back": "Back"
+  },
+  "todo": {
+    "title": "Todos",
+    "addNew": "Add Todo",
+    "editTodo": "Edit Todo",
+    "noTodos": "No todos yet",
+    "noActiveTodos": "No active todos",
+    "noPastTodos": "No completed todos",
+    "titlePlaceholder": "Enter todo title...",
+    "descriptionPlaceholder": "Add description (optional)",
+    "tabs": {
+      "active": "Active",
+      "past": "Completed"
+    },
+    "priority": {
+      "label": "Priority",
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "tags": {
+      "label": "Tags",
+      "placeholder": "Add tag...",
+      "add": "Add"
+    },
+    "reminder": {
+      "label": "Reminder",
+      "fixed": "Fixed Time",
+      "relative": "Relative Time",
+      "recurring": "Recurring",
+      "fixedPlaceholder": "Select date and time",
+      "relativePlaceholder": "e.g., in 30 minutes",
+      "relativeUnits": {
+        "minutes": "minutes",
+        "hours": "hours",
+        "days": "days",
+        "min": "5 min",
+        "min_15": "15 min",
+        "min_30": "30 min",
+        "hour": "1 hour"
+      },
+      "customTime": "Custom Time",
+      "customUnits": {
+        "hours": "h",
+        "minutes": "m",
+        "seconds": "s"
+      },
+      "recurringOptions": {
+        "daily": "Daily",
+        "weekly": "Weekly",
+        "monthly": "Monthly"
+      },
+      "at": "at",
+      "on": "on"
+    },
+    "actions": {
+      "complete": "Complete",
+      "uncomplete": "Uncomplete",
+      "snooze": "Snooze",
+      "snooze15": "Snooze 15 min"
+    },
+    "deleteConfirm": {
+      "title": "Confirm Delete",
+      "message": "Are you sure you want to delete this todo? This action cannot be undone."
+    },
+    "clearCompleted": "Clear Completed",
+    "clearCompletedConfirm": {
+      "title": "Confirm Clear",
+      "message": "Are you sure you want to clear all completed todos?"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "notifications": {
+      "title": "Notifications",
+      "popup": "Popup Notifications",
+      "popupDesc": "Show system notification popups",
+      "badge": "Badge",
+      "badgeDesc": "Show todo count on extension icon",
+      "sound": "Sound",
+      "soundDesc": "Play notification sound"
+    },
+    "appearance": {
+      "title": "Appearance",
+      "theme": "Theme",
+      "themeOptions": {
+        "light": "Light",
+        "dark": "Dark",
+        "system": "System"
+      },
+      "language": "Language",
+      "languageOptions": {
+        "zh-CN": "简体中文",
+        "en-US": "English"
+      }
+    },
+    "shortcuts": {
+      "title": "Shortcuts",
+      "openPopup": "Open Popup",
+      "quickAdd": "Quick Add",
+      "configureHint": "Configure in Chrome extension shortcuts",
+      "configureLink": "Go to Settings"
+    },
+    "data": {
+      "title": "Data Management",
+      "export": "Export Data",
+      "exportDesc": "Export all data as JSON file",
+      "import": "Import Data",
+      "importDesc": "Import data from JSON file",
+      "clear": "Clear All Data",
+      "clearDesc": "Delete all todos and settings",
+      "clearConfirm": {
+        "title": "Confirm Clear",
+        "message": "Are you sure you want to clear all data? This action cannot be undone."
+      },
+      "importSuccess": "Data imported successfully",
+      "importError": "Failed to import data",
+      "exportSuccess": "Data exported successfully"
+    },
+    "about": {
+      "title": "About",
+      "version": "Version"
+    },
+    "saved": "Settings saved"
+  },
+  "notification": {
+    "reminder": "Reminder",
+    "todoReminder": "Todo Reminder",
+    "dueNow": "Due now"
+  },
+  "errors": {
+    "generic": "An error occurred, please try again",
+    "storageLimit": "Storage is full, please delete some todos",
+    "todoLimit": "Maximum todo limit reached (200)",
+    "loadFailed": "Failed to load data",
+    "saveFailed": "Failed to save data",
+    "importInvalid": "Invalid import file format"
+  },
+  "time": {
+    "justNow": "just now",
+    "minutesAgo": "{{count}} minutes ago",
+    "hoursAgo": "{{count}} hours ago",
+    "daysAgo": "{{count}} days ago",
+    "inMinutes": "in {{count}} minutes",
+    "inHours": "in {{count}} hours",
+    "inDays": "in {{count}} days",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "yesterday": "Yesterday"
+  }
+}
